@@ -22,8 +22,8 @@ def get_systems(db: Session = Depends(get_db)):
     return sorted(list(systems_set))
 
 @router.get("/metrics", response_model=MetricsResponse)
-def get_metrics(db: Session = Depends(get_db)):
-    cutoff = datetime.utcnow() - timedelta(hours=24)
+def get_metrics(hours: int = 24, db: Session = Depends(get_db)):
+    cutoff = datetime.utcnow() - timedelta(hours=hours)
     
     incident_count = db.query(Incident).filter(
         Incident.published_time >= cutoff,
@@ -35,7 +35,7 @@ def get_metrics(db: Session = Depends(get_db)):
         Incident.incident_type == "maintenance"
     ).count()
     
-    # Most unstable vendor in last 24h
+    # Most unstable vendor in last duration
     most_unstable = db.query(Incident.system_name, func.count(Incident.id).label('count'))\
         .filter(Incident.published_time >= cutoff, Incident.incident_type == "incident")\
         .group_by(Incident.system_name)\
@@ -43,8 +43,8 @@ def get_metrics(db: Session = Depends(get_db)):
         .first()
         
     return MetricsResponse(
-        incident_count_24h=incident_count,
-        maintenance_count_24h=maintenance_count,
+        incident_count=incident_count,
+        maintenance_count=maintenance_count,
         most_unstable_vendor=most_unstable[0] if most_unstable else None
     )
 

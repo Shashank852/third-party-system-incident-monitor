@@ -22,13 +22,13 @@ const MetricsBar = ({ metrics, timeFilter, onFilterChange }) => {
                 <MetricCard
                     icon={ShieldAlert}
                     label="Total Incidents"
-                    value={metrics.incident_count_24h || 0}
+                    value={metrics.incident_count || 0}
                     color="bg-red-500/10 text-red-500"
                 />
                 <MetricCard
                     icon={Wrench}
                     label="Maintenance"
-                    value={metrics.maintenance_count_24h || 0}
+                    value={metrics.maintenance_count || 0}
                     color="bg-blue-500/10 text-blue-500"
                 />
                 <MetricCard

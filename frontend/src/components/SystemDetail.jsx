@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, ExternalLink, Clock, AlertCircle, Info, CheckCircle2 } from 'lucide-react';
+import { X, ExternalLink, Clock, CheckCircle2 } from 'lucide-react';
 import { format } from 'date-fns';
+import DOMPurify from 'dompurify';
 
 const SystemDetail = ({ system, incidents, onClose }) => {
     return (
@@ -47,10 +48,13 @@ const SystemDetail = ({ system, incidents, onClose }) => {
                                     </span>
                                 </div>
 
-                                <h4 className="font-bold text-slate-100 leading-tight" dangerouslySetInnerHTML={{ __html: incident.title }} />
+                                <h4
+                                    className="font-bold text-slate-100 leading-tight"
+                                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(incident.title) }}
+                                />
                                 <div
                                     className="text-slate-400 text-sm leading-relaxed status-content"
-                                    dangerouslySetInnerHTML={{ __html: incident.description }}
+                                    dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(incident.description) }}
                                 />
 
                                 <div className="pt-2 flex items-center gap-4">

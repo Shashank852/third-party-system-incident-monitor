@@ -26,7 +26,7 @@ function App() {
             const [systemsRes, incidentsRes, metricsRes] = await Promise.all([
                 getSystems(),
                 getIncidents(timeFilter),
-                getMetrics()
+                getMetrics(timeFilter)
             ]);
 
             setSystems(systemsRes.data);

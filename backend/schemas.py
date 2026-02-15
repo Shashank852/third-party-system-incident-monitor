@@ -26,8 +26,8 @@ class HealthResponse(BaseModel):
     status: str
 
 class MetricsResponse(BaseModel):
-    incident_count_24h: int
-    maintenance_count_24h: int
+    incident_count: int
+    maintenance_count: int
     most_unstable_vendor: Optional[str] = None
 
 class VendorScoreResponse(BaseModel):

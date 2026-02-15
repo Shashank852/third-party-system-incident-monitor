@@ -1,33 +1,44 @@
-# Third-Party System Incident Monitor
+# 🏥 Third-Party Incident Monitor
 
-A modern, consolidated status dashboard for SRE and DevOps teams to track the health of critical third-party infrastructure providers in one place.
+A high-performance, consolidated status dashboard for SRE and DevOps teams to track the health of critical third-party infrastructure providers in real-time.
 
 ## 🚀 Overview
 
-The **Third-Party Incident Monitor** is a full-stack application that polls official status feeds (RSS/Atom) from major vendors and presents them in a unified, high-signal dashboard. It eliminates the need to check multiple vendor status pages as a result of proactively monitoring for service disruptions.
+The **Third-Party Incident Monitor** is a production-hardened status aggregator that polls official status feeds (RSS/Atom) from major vendors. It presents high-signal data in a unified dashboard, featuring dynamic time filtering and intelligent maintenance classification.
 
-### Monitored Systems
+### ✨ Key Features
+- **Real-Time Polling**: Automatic updates every 5 minutes from official vendor feeds.
+- **Dynamic Time Filtering**: Toggle between **24h, 7d, and 30d** views to analyze incident history.
+- **Maintenance Classification**: Automatically identifies and prioritizes scheduled events, separating them from active incidents.
+- **Security Hardened**: Built-in XSS protection (**DOMPurify**) and standard security headers.
+- **Global Metrics**: Instant visibility into total incidents, ongoing maintenance, and the most unstable vendors.
+
+### 🌐 Monitored Systems
 - **AWS** (Global Services)
 - **Azure** (Official Regional Status)
 - **Cloudflare** (Performance & Reliability)
 - **Supabase** (Database & Auth Services)
 - **PagerDuty** (Incident Automation)
 
+---
+
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18, Vite, Tailwind CSS, Lucide Icons.
-- **Backend**: Python 3.9, FastAPI, SQLAlchemy, APScheduler, Feedparser.
+- **Frontend**: React 18, Vite, Tailwind CSS, DOMPurify, Lucide Icons.
+- **Backend**: Python 3.11, FastAPI, SQLAlchemy, APScheduler, Feedparser.
 - **Database**: PostgreSQL 15.
 - **Containerization**: Docker & Docker Compose.
 
+---
+
 ## 🏁 Getting Started
 
-### Prerequisites
+### 📋 Prerequisites
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
 
-### Installation & Setup
+### ⚙️ Installation & Setup
 
-1. **Clone the repository** (if applicable) or navigate to the project directory:
+1. **Clone the repository** and navigate to the project directory:
    ```bash
    cd third-party-system-incident-monitor
    ```
@@ -38,30 +49,17 @@ The **Third-Party Incident Monitor** is a full-stack application that polls offi
    ```
 
 3. **Access the Dashboard**:
-   Open your browser and navigate to **[http://localhost:3000](http://localhost:3000)**.
+   - **UI**: [http://localhost:3000](http://localhost:3000)
+   - **API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-4. **Access API Documentation**:
-   Interactive API docs are available at **[http://localhost:8000/docs](http://localhost:8000/docs)**.
+---
 
-## 🏗️ Project Structure
+## 🔧 Configuration
 
-```text
-third-party-system-incident-monitor/
-├── backend/            # FastAPI Backend & RSS Engine
-│   ├── api/            # REST Endpoints
-│   ├── config.py       # Vendor Feed Configurations
-│   ├── rss_poller.py   # Background Polling Logic
-│   └── ...
-├── frontend/           # React Dashboard
-│   ├── src/            # Components & Logic
-│   └── ...
-├── docker-compose.yml  # Multi-container Orchestration
-└── README.md           # Project Documentation
-```
+- **Feeds**: Update `backend/config.py` to add or modify monitored vendors.
+- **Interval**: Adjust `POLL_INTERVAL_SECONDS` in `.env` or `docker-compose.yml` to change polling frequency.
 
-## ⚙️ Configuration
-
-You can customize the monitored vendors by modifying `backend/config.py`. Add or update RSS feed URLs in the `RSS_FEEDS` list to onboard new services.
+---
 
 ## 📄 License
-MIT License - see LICENSE for details.
+MIT License.
