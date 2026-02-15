@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+feedparser
+apscheduler
+pydantic-settings
+requests
+pytest
+python-dotenv
